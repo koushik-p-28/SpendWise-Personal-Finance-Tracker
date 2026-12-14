@@ -1,0 +1,81 @@
+# ────────────────────────────────────────────────────────────
+#  SpendWise Spring Boot configuration
+#  Required env vars: JWT_SECRET
+#  Optional env vars: DB_URL, DB_USER, DB_PASSWORD, ALLOWED_ORIGINS
+#
+#  DB_URL example:
+#    jdbc:mysql://localhost:3306/spendwise?serverTimezone=UTC&characterEncoding=UTF-8
+# ────────────────────────────────────────────────────────────
+
+spring:
+
+  datasource:
+    # Override these three in production via env vars.
+    # Defaults point to a local MySQL so the app fails gracefully (connection refused)
+    # rather than with a cryptic placeholder-resolution error during development.
+    url: ${DB_URL:jdbc:mysql://localhost:3306/spendwise?serverTimezone=UTC&characterEncoding=UTF-8&useSSL=false}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  jpa:
+    # Flyway manages ALL DDL — Hibernate must never touch the schema.
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+        # Use UTC for all JDBC timestamp operations
+        jdbc:
+          time_zone: UTC
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    validate-on-migrate: true
+    clean-disabled: true
+
+  # Disable default Spring Security form-login auto-config banner noise
+  security:
+    user:
+      name: ignored
+      password: ignored
+
+  jackson:
+    # All JSON field names use snake_case (camelCase Java fields are converted automatically).
+    property-naming-strategy: SNAKE_CASE
+    serialization:
+      # Serialize Instant/LocalDate as ISO-8601 strings, not Unix timestamps
+      write-dates-as-timestamps: false
+      # Never use scientific notation for BigDecimal (e.g. 1000.50, not 1.0E+3)
+      write-bigdecimal-as-plain: true
+    deserialization:
+      fail-on-unknown-properties: false
+
+# ── JWT ─────────────────────────────────────────────────────
+# JWT_SECRET MUST be set — @NotBlank validation aborts startup if missing.
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-hours: 24
+
+# ── CORS ────────────────────────────────────────────────────
+# ALLOWED_ORIGINS is a comma-separated list.
+# Spring Boot binds it to List<String> automatically.
+cors:
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+
+# ── Server ──────────────────────────────────────────────────
+server:
+  port: ${PORT:8000}
+  error:
+    # Always include message so our error bodies surface correctly
+    include-message: always
+    include-binding-errors: never
+    include-stacktrace: never

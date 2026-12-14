@@ -1,0 +1,50 @@
+# ── Test overrides ─────────────────────────────────────────────────────────────
+#  Env vars:  TEST_DB_URL, TEST_DB_USER, TEST_DB_PASSWORD
+#  Local dev: defaults to jdbc:mysql://localhost:3306/spendwise_test (root, empty pw)
+#  CI:        MySQL 8 service container supplies TEST_DB_* env vars.
+#  Guard:     TestDatabaseGuard refuses to start if DB name does not end in _test.
+# ───────────────────────────────────────────────────────────────────────────────
+
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:mysql://localhost:3306/spendwise_test?serverTimezone=UTC&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${TEST_DB_USER:root}
+    password: ${TEST_DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # Enabled ONLY in test config; TestDatabaseGuard enforces *_test DB name before clean/migrate.
+    clean-disabled: false
+
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    serialization:
+      write-dates-as-timestamps: false
+      write-bigdecimal-as-plain: true
+    deserialization:
+      fail-on-unknown-properties: false
+
+server:
+  error:
+    include-message: always
+    include-binding-errors: never
+    include-stacktrace: never
+
+# Test-only JWT secret — never used in production.
+jwt:
+  secret: test-only-hs256-secret-32-chars-minimum-spendwise
+  expiration-hours: 24
+
+cors:
+  allowed-origins: http://localhost:5173
