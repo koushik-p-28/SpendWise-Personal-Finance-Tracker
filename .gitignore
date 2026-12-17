@@ -4,23 +4,25 @@ dist/
 dist-ssr/
 *.local
 
-# Python
-venv/
-__pycache__/
-*.py[cod]
-*$py.class
-.pytest_cache/
-.coverage
-htmlcov/
-backend/backend_log.txt
+# Java / Maven
+backend-spring/target/
+target/
+*.jar
+*.war
+*.class
 
 # Environment Variables
 .env
 .env.local
+.env.*
+backend-spring/.env
+!.env.example
+!backend-spring/.env.example
 
 # IDEs
 .vscode/
 .idea/
+*.iml
 
 # OS Files
 .DS_Store

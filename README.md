@@ -10,211 +10,127 @@
 
 ### Your Personal Finance Command Center
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel)](https://spend-wise-personal-finance-tracker.vercel.app/)
-[![API Status](https://img.shields.io/badge/⚡_API-Render-46E3B7?style=for-the-badge&logo=render)](https://spendwise-personal-finance-tracker.onrender.com)
-[![GitHub](https://img.shields.io/badge/📦_Source-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/koushik-p-28/SpendWise-Personal-Finance-Tracker)
-
-*A modern full-stack web application for tracking expenses, managing budgets, and visualizing spending patterns — built with React, FastAPI & MongoDB.*
-
----
-
-</div>
-
-## 🎯 About The Project
-
-SpendWise is a **production-grade personal finance tracker** built as a Full Stack Development course project. It features a premium monochrome UI with dark/light theme support, secure JWT authentication, real-time budget monitoring, and interactive data visualizations — all deployed on modern cloud infrastructure.
-
-<div align="center">
-
-| 🔐 Secure Auth | 📊 Live Charts | 💳 Multi-Account | 🎯 Smart Budgets | 📥 CSV Export | 🌙 Dark Mode |
-|:---:|:---:|:---:|:---:|:---:|:---:|
+*A full-stack personal finance tracker for tracking expenses, managing budgets, and visualizing spending patterns — built with React, Java 21, Spring Boot, and MySQL 8.*
 
 </div>
 
 ---
 
-## ✨ Features
-
-<table>
-<tr>
-<td width="50%">
-
-### 🔐 Authentication & Security
-- JWT-based session management
-- Bcrypt password hashing
-- Protected API routes
-- Secure token refresh flow
-
-</td>
-<td width="50%">
-
-### 💳 Account Management
-- Multiple account types (Bank, Cash, Wallet)
-- Independent balance tracking
-- Automatic balance updates on transactions
-- Account-wise financial overview
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 📊 Dashboard Analytics
-- Total Income / Expenses / Net Balance cards
-- Category-wise Pie Chart breakdown
-- Daily spending trend Line Chart
-- Real-time data aggregation
-
-</td>
-<td width="50%">
-
-### 🎯 Smart Budgeting
-- Monthly category-wise budget limits
-- Visual progress bar tracking
-- Auto-alert at 90% threshold
-- Overspend detection and notification
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 📝 Transaction Management
-- Full CRUD for income & expenses
-- Category classification with icons
-- Date-stamped transaction history
-- CSV export for offline auditing
-
-</td>
-<td width="50%">
-
-### 🎨 Premium UI/UX
-- Monochrome glassmorphism design
-- Dark / Light theme toggle
-- Smooth micro-animations
-- Fully responsive layout
-
-</td>
-</tr>
-</table>
-
----
-
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                     🖥️  CLIENT TIER                         │
-│              React 19 • Vite • Tailwind CSS v4              │
+│                       CLIENT TIER                           │
+│           React 19 • Vite • Tailwind CSS v4 (JS)            │
 │         Recharts • Framer Motion • Axios • Lucide           │
 └──────────────────────────┬──────────────────────────────────┘
-                           │  HTTPS / REST (JSON)
+                           │  HTTP / REST (JSON) on :8000
                            │  Authorization: Bearer <JWT>
 ┌──────────────────────────┴──────────────────────────────────┐
-│                    ⚙️  APPLICATION TIER                      │
-│             FastAPI • Python 3.11 • Pydantic v2             │
-│         Motor (Async) • Passlib (Bcrypt) • PyJWT            │
+│                     APPLICATION TIER                        │
+│        Java 21 • Spring Boot 3.3.5 • Spring Security        │
+│         Spring Data JPA • Flyway • JWT HS256 (jjwt)         │
 └──────────────────────────┬──────────────────────────────────┘
-                           │  Motor Async Driver (TCP 27017)
+                           │  JDBC / HikariCP (TCP 3306)
 ┌──────────────────────────┴──────────────────────────────────┐
-│                     🗄️  DATA TIER                            │
-│                    MongoDB Atlas (Cloud)                     │
-│    Users • Transactions • Budgets • Accounts • Categories   │
+│                        DATA TIER                            │
+│                          MySQL 8                            │
+│   users • accounts • categories • transactions • budgets    │
+│                          alerts                             │
 └─────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🛠️ Tech Stack
-
-<div align="center">
+## Tech Stack
 
 | Layer | Technologies |
-|:---:|:---|
-| **Frontend** | ![React](https://img.shields.io/badge/React_19-61DAFB?style=flat-square&logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![Recharts](https://img.shields.io/badge/Recharts-FF6384?style=flat-square) |
-| **Backend** | ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![Python](https://img.shields.io/badge/Python_3.11-3776AB?style=flat-square&logo=python&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic_v2-E92063?style=flat-square) |
-| **Database** | ![MongoDB](https://img.shields.io/badge/MongoDB_Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white) ![Motor](https://img.shields.io/badge/Motor_(Async)-47A248?style=flat-square) |
-| **Auth** | ![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white) ![Bcrypt](https://img.shields.io/badge/Bcrypt-003A70?style=flat-square) |
-| **Testing** | ![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white) ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white) |
-| **DevOps** | ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white) ![Render](https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) |
-
-</div>
+|---|---|
+| **Frontend** | React 19, Vite, Tailwind CSS v4, Recharts, Framer Motion, Axios, Lucide React (JavaScript/JSX) |
+| **Backend** | Java 21, Spring Boot 3.3.5, Spring Web, Spring Data JPA, Spring Security, Bean Validation |
+| **Database** | MySQL 8, Flyway Migrations (`V1` schema + `V2` system categories seed) |
+| **Auth** | Stateless JWT (HS256, 24h expiry), BCrypt password hashing |
+| **Testing** | JUnit 5 + MockMvc (MySQL 8), Vitest + Testing Library, ESLint |
+| **Container / CI** | Multi-stage non-root Docker image (`eclipse-temurin:21-jre-alpine`), GitHub Actions |
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
-SpendWise/
-├── 📁 backend/
-│   ├── app/
-│   │   ├── auth/            # JWT token creation & validation
-│   │   ├── models/          # Pydantic schemas (User, Transaction, Budget...)
-│   │   ├── routers/         # API endpoints (auth, transactions, budgets...)
-│   │   ├── services/        # Business logic layer
-│   │   ├── database.py      # MongoDB async connection (Motor)
-│   │   └── main.py          # FastAPI app entry point & CORS config
-│   ├── tests/               # Pytest test suite
-│   ├── requirements.txt
-│   ├── Procfile             # Gunicorn config for Render
-│   └── .env.example
-│
-├── 📁 frontend/
-│   ├── src/
-│   │   ├── components/      # Navbar, Charts, Forms, AlertBanner...
-│   │   ├── pages/           # Dashboard, Transactions, Budgets, Accounts...
-│   │   ├── context/         # AuthContext (JWT), ThemeContext (Dark/Light)
-│   │   ├── services/        # Axios API service layer
-│   │   ├── App.jsx          # React Router configuration
-│   │   └── index.css        # Global styles & CSS design tokens
-│   ├── vercel.json          # SPA routing config for Vercel
-│   └── package.json
-│
-├── 📄 SpendWise_FullStack_Report.pdf   # Final project report
-├── 🖼️ 1.Architecture.png               # Architecture diagram
-├── 🖼️ 2.ER-Diagram.png                 # Entity-Relationship diagram
-├── 🖼️ 3.user-flow.png                  # User flow diagram
-├── 🖼️ 4.MVC.png                        # MVC pattern diagram
-├── 🖼️ backend-structure.png            # Backend folder structure
-├── 🖼️ frontend-structure.png           # Frontend folder structure
-└── README.md
+SpendWise-Personal-Finance-Tracker/
+├── backend-spring/
+│   ├── src/main/java/com/spendwise/
+│   │   ├── config/          # CORS, JWT properties, Spring Security
+│   │   ├── controller/      # REST controllers (/auth, /accounts, /categories, /transactions, /budgets, /dashboard)
+│   │   ├── dto/             # Java record request/response DTOs
+│   │   ├── entity/          # JPA entities (DECIMAL(15,2) / BigDecimal, UTC Instants)
+│   │   ├── exception/       # GlobalExceptionHandler -> {"detail": "<string>"}
+│   │   ├── repository/      # Spring Data JPA repositories & aggregations
+│   │   ├── security/        # JwtService + JwtAuthFilter
+│   │   ├── service/         # Transactional business logic & alert evaluation
+│   │   └── spec/            # JPA Specifications for transaction filtering
+│   ├── src/main/resources/
+│   │   ├── db/migration/    # Flyway V1 (schema) & V2 (system categories seed)
+│   │   ├── application.yml  # Base/prod config (PORT:8000, clean-disabled: true, no JWT_SECRET default)
+│   │   └── application-local.yml # Local profile enabling allowPublicKeyRetrieval=true
+│   ├── src/test/            # Boot + full integration tests (guarded to *_test DBs)
+│   ├── .env.example
+│   ├── Dockerfile
+│   └── pom.xml
+├── frontend/                # React 19 + Vite client (plain JS/JSX)
+├── docs/
+│   ├── API_CONTRACT.md      # Full REST API specification
+│   └── SCHEMA.md            # MySQL schema & index reference
+└── .github/workflows/ci.yml # Backend (Java 21 + MySQL 8) & Frontend (Node 20) CI
 ```
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
-```
-Node.js  ≥ v18    •    Python  ≥ 3.11    •    MongoDB Atlas account
+- **Java 21** (JDK 21) & **Maven 3.9+**
+- **MySQL 8.0**
+- **Node.js ≥ 20** & **npm**
+
+### 1. Database Setup
+
+Create the application and test databases in MySQL 8:
+
+```sql
+CREATE DATABASE IF NOT EXISTS spendwise CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS spendwise_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-### 1️⃣ Clone the repository
+Flyway runs `V1__create_tables.sql` and `V2__seed_system_categories.sql` automatically at startup.
+
+### 2. Backend Setup (`backend-spring/`)
 
 ```bash
-git clone https://github.com/koushik-p-28/SpendWise-Personal-Finance-Tracker.git
-cd SpendWise-Personal-Finance-Tracker
+cd backend-spring
+cp .env.example .env
 ```
 
-### 2️⃣ Backend Setup
+Set required environment variables (`JWT_SECRET` has **no default** — the application refuses to start without it).  
+The server defaults to port **`8000`** (`${PORT:8000}`), matching the frontend's default `http://localhost:8000` with no frontend edits required.
 
 ```bash
-cd backend
-python -m venv venv
+# Linux / macOS
+export JWT_SECRET="replace-with-a-secure-random-secret-at-least-32-chars"
+export DB_URL="jdbc:mysql://localhost:3306/spendwise?serverTimezone=UTC&characterEncoding=UTF-8&useSSL=false"
+export DB_USER="root"
+export DB_PASSWORD="your-mysql-password"
+# Activate "local" profile if connecting to unencrypted local MySQL 8 without SSL:
+export SPRING_PROFILES_ACTIVE="local"
 
-# Activate virtual environment
-.\venv\Scripts\activate        # Windows
-source venv/bin/activate       # macOS / Linux
-
-pip install -r requirements.txt
-cp .env.example .env           # Add your MONGODB_URL & SECRET_KEY
-uvicorn app.main:app --reload
+mvn spring-boot:run
 ```
 
-> API docs available at `http://localhost:8000/docs` (Swagger UI)
+> **Note:** Production `application.yml` omits `allowPublicKeyRetrieval=true` and keeps `spring.flyway.clean-disabled: true`. Use `SPRING_PROFILES_ACTIVE=local` only for local MySQL 8 connections without TLS.
 
-### 3️⃣ Frontend Setup
+### 3. Frontend Setup (`frontend/`)
 
 ```bash
 cd frontend
@@ -222,69 +138,68 @@ npm install
 npm run dev
 ```
 
-> App available at `http://localhost:5173`
+Frontend runs at `http://localhost:5173` and connects to `http://localhost:8000` by default (override with `VITE_API_URL` if needed).
 
 ---
 
-## 🧪 Testing
+## Testing
+
+### Backend (requires MySQL 8)
+
+Tests read `TEST_DB_URL`, `TEST_DB_USER`, and `TEST_DB_PASSWORD` (defaulting to `jdbc:mysql://localhost:3306/spendwise_test` / `root` / empty password). A `TestDatabaseGuard` fails fast if the database name does not end with `_test`.
 
 ```bash
-# Backend tests (API logic & database operations)
-cd backend && pytest tests/ -v
+cd backend-spring
+TEST_DB_PASSWORD=your-mysql-password mvn verify
+```
 
-# Frontend tests (UI components & routing)
-cd frontend && npm run test
+### Frontend
+
+```bash
+cd frontend
+npm run lint
+npm test
+npm run build
 ```
 
 ---
 
-## ☁️ Deployment
+## Docker (Backend)
 
-<div align="center">
-
-| Service | Platform | Status |
-|:--------|:---------|:------:|
-| **Frontend** | Vercel | [![Vercel](https://img.shields.io/badge/✅_Live-000000?style=flat-square&logo=vercel&logoColor=white)](https://spend-wise-personal-finance-tracker.vercel.app/) |
-| **Backend API** | Render | [![Render](https://img.shields.io/badge/✅_Live-46E3B7?style=flat-square&logo=render&logoColor=white)](https://spendwise-personal-finance-tracker.onrender.com) |
-| **Database** | MongoDB Atlas | ![MongoDB](https://img.shields.io/badge/✅_Cloud-47A248?style=flat-square&logo=mongodb&logoColor=white) |
-
-</div>
+```bash
+cd backend-spring
+docker build -t spendwise-backend .
+docker run -p 8000:8000 \
+  -e PORT=8000 \
+  -e JWT_SECRET="replace-with-a-secure-random-secret-at-least-32-chars" \
+  -e DB_URL="jdbc:mysql://host.docker.internal:3306/spendwise?serverTimezone=UTC&characterEncoding=UTF-8&useSSL=false" \
+  -e DB_USER="root" \
+  -e DB_PASSWORD="your-mysql-password" \
+  spendwise-backend
+```
 
 ---
 
-## 📄 API Endpoints
+## API Endpoints Summary
+
+See [docs/API_CONTRACT.md](docs/API_CONTRACT.md) and [docs/SCHEMA.md](docs/SCHEMA.md) for the complete request/response schemas and error contracts.
 
 | Method | Endpoint | Description |
-|:------:|:---------|:------------|
-| `POST` | `/auth/register` | Create a new user account |
-| `POST` | `/auth/login` | Authenticate & receive JWT |
-| `GET` | `/auth/me` | Get current user profile |
-| `GET` | `/transactions/` | List all transactions |
-| `POST` | `/transactions/` | Create a new transaction |
-| `PUT` | `/transactions/{id}` | Update a transaction |
-| `DELETE` | `/transactions/{id}` | Delete a transaction |
-| `GET` | `/transactions/export` | Export transactions as CSV |
-| `GET` | `/budgets/` | List all budgets |
-| `POST` | `/budgets/` | Create/update a budget |
-| `GET` | `/accounts/` | List all accounts |
-| `POST` | `/accounts/` | Create a new account |
-| `GET` | `/categories/` | List all categories |
-| `GET` | `/dashboard/summary` | Get dashboard analytics |
-
----
-
-## 📖 Documentation
-
-| Document | Description |
-|:---------|:------------|
-| [📄 Final Project Report](SpendWise_FullStack_Report.pdf) | Complete Full Stack Development course report |
-
----
-
-<div align="center">
-
-### Built with ❤️ by Koushik Palakurthi
-
-*Full Stack Development Course Project — April 2026*
-
-</div>
+|---|---|---|
+| `GET` | `/` | Health probe (`{"status":"ok","app":"SpendWise API"}`) |
+| `POST` | `/auth/register` | Register user & return JWT |
+| `POST` | `/auth/login` | Authenticate user & return JWT |
+| `GET` | `/auth/me` | Current user profile |
+| `GET` / `POST` | `/accounts/` | List / create accounts (`bank\|cash\|credit\|upi`) |
+| `PUT` / `DELETE` | `/accounts/{id}` | Update / delete account (`409` if transactions exist) |
+| `GET` / `POST` | `/categories/` | List system + custom categories / create custom category |
+| `PUT` / `DELETE` | `/categories/{id}` | Update / delete own custom category |
+| `GET` / `POST` | `/transactions/` | Filter / create transactions (atomic balance + alert updates) |
+| `PUT` / `DELETE` | `/transactions/{id}` | Update / delete transaction (recalculates balances) |
+| `GET` | `/transactions/export` | Export filtered transactions as CSV |
+| `GET` / `POST` | `/budgets/` | List / create monthly category budgets (auto-creates 90% alert) |
+| `GET` | `/budgets/status` | Monthly spend vs. limit breakdown |
+| `PUT` / `DELETE` | `/budgets/{id}` | Update / delete budget |
+| `GET` | `/dashboard/summary` | Monthly totals & active triggered alerts count |
+| `GET` | `/dashboard/by-category` | Monthly expense totals grouped by category |
+| `GET` | `/dashboard/over-time` | Daily expense totals over trailing N days |
