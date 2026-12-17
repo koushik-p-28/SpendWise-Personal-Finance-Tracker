@@ -52,7 +52,7 @@ export default function Accounts() {
       try {
         await deleteAccount(id);
         fetchAccounts();
-      } catch (err) {
+      } catch (_err) {
         alert("Failed to delete account");
       }
     }

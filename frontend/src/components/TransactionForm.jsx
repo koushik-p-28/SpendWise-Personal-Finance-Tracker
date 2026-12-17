@@ -29,7 +29,7 @@ export default function TransactionForm({ initialData = null, onSubmit, onCancel
           if (accRes.data.length > 0) setAccountId(accRes.data[0].id);
           if (catRes.data.length > 0) setCategoryId(catRes.data[0].id);
         }
-      } catch (err) {
+      } catch (_err) {
         setError('Failed to load form options');
       } finally {
         setLoading(false);

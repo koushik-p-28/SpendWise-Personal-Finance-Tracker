@@ -1,29 +1,21 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react'
 
-type Theme = 'light' | 'dark'
-
-interface ThemeContextType {
-  theme: Theme
-  resolvedTheme: Theme
-  setTheme: (theme: Theme) => void
-}
-
-const ThemeContext = createContext<ThemeContextType>({
+const ThemeContext = createContext({
   theme: 'dark',
   resolvedTheme: 'dark',
   setTheme: () => {},
 })
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => {
+export function ThemeProvider({ children }) {
+  const [theme, setThemeState] = useState(() => {
     if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('spendwise-theme') as Theme | null
+      const stored = localStorage.getItem('spendwise-theme')
       if (stored) return stored
     }
     return 'dark'
   })
 
-  const setTheme = useCallback((newTheme: Theme) => {
+  const setTheme = useCallback((newTheme) => {
     setThemeState(newTheme)
     localStorage.setItem('spendwise-theme', newTheme)
   }, [])

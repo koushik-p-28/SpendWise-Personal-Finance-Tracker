@@ -1,70 +1,33 @@
 'use client';
-import { ReactNode } from 'react';
-import { motion, Variants } from 'framer-motion';
+import { motion } from 'framer-motion'; // eslint-disable-line no-unused-vars
 import { cn } from '@/lib/utils';
 import React from 'react';
 
-type PresetType =
-  | 'fade'
-  | 'slide'
-  | 'scale'
-  | 'blur'
-  | 'blur-slide'
-  | 'zoom'
-  | 'flip'
-  | 'bounce'
-  | 'rotate'
-  | 'swing';
-
-type AnimatedGroupProps = {
-  children: ReactNode;
-  className?: string;
-  variants?: {
-    container?: Variants;
-    item?: Variants;
-  };
-  preset?: PresetType;
-};
-
-const defaultContainerVariants: Variants = {
+const defaultContainerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
+    transition: { staggerChildren: 0.1 },
   },
 };
 
-const defaultItemVariants: Variants = {
+const defaultItemVariants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1 },
 };
 
-const presetVariants: Record<
-  PresetType,
-  { container: Variants; item: Variants }
-> = {
+const presetVariants = {
   fade: {
     container: defaultContainerVariants,
-    item: {
-      hidden: { opacity: 0 },
-      visible: { opacity: 1 },
-    },
+    item: { hidden: { opacity: 0 }, visible: { opacity: 1 } },
   },
   slide: {
     container: defaultContainerVariants,
-    item: {
-      hidden: { opacity: 0, y: 20 },
-      visible: { opacity: 1, y: 0 },
-    },
+    item: { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } },
   },
   scale: {
     container: defaultContainerVariants,
-    item: {
-      hidden: { opacity: 0, scale: 0.8 },
-      visible: { opacity: 1, scale: 1 },
-    },
+    item: { hidden: { opacity: 0, scale: 0.8 }, visible: { opacity: 1, scale: 1 } },
   },
   blur: {
     container: defaultContainerVariants,
@@ -137,12 +100,7 @@ const presetVariants: Record<
   },
 };
 
-function AnimatedGroup({
-  children,
-  className,
-  variants,
-  preset,
-}: AnimatedGroupProps) {
+function AnimatedGroup({ children, className, variants, preset }) {
   const selectedVariants = preset
     ? presetVariants[preset]
     : { container: defaultContainerVariants, item: defaultItemVariants };
@@ -166,3 +124,4 @@ function AnimatedGroup({
 }
 
 export { AnimatedGroup };
+

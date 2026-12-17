@@ -7,7 +7,7 @@ import AlertBanner from '../components/AlertBanner';
 export default function Settings() {
   const { user } = useAuth();
   const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [_loading, setLoading] = useState(true);
   
   const [name, setName] = useState('');
   const [icon, setIcon] = useState('📁');
@@ -48,7 +48,7 @@ export default function Settings() {
       try {
         await deleteCategory(id);
         fetchCategories();
-      } catch (err) {
+      } catch (_err) {
         alert("Cannot delete category in use");
       }
     }
