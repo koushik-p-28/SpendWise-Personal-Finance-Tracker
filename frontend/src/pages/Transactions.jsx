@@ -24,11 +24,6 @@ export default function Transactions() {
     }
   };
 
-  useEffect(() => {
-    fetchTransactions();
-    fetchCategories();
-  }, []);
-
   const fetchCategories = async () => {
     try {
       const res = await getCategories();
@@ -39,6 +34,11 @@ export default function Transactions() {
       console.error("Failed to load categories", error);
     }
   };
+
+  useEffect(() => {
+    fetchTransactions();
+    fetchCategories();
+  }, []);
 
   const handleExport = async () => {
     try {
