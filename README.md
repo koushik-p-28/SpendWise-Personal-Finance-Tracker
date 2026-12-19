@@ -159,6 +159,19 @@ npm run dev
 
 Frontend runs at `http://localhost:5173` and connects to `http://localhost:8000` by default (override with `VITE_API_URL` if needed).
 
+### Run locally on Windows
+
+1. In one PowerShell window (from the repository root), run the backend helper script (prompts securely for your MySQL `root` password, generates a session `JWT_SECRET`, and auto-creates `spendwise` if needed):
+   ```powershell
+   .\scripts\run-backend-local.ps1
+   ```
+2. In a second PowerShell window, start the frontend dev server (run `npm install` once first if dependencies are not installed):
+   ```powershell
+   cd frontend
+   npm run dev
+   ```
+3. Open `http://localhost:5173` in your browser.
+
 ---
 
 ## Testing
