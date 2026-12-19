@@ -52,8 +52,8 @@ export default function Accounts() {
       try {
         await deleteAccount(id);
         fetchAccounts();
-      } catch (_err) {
-        alert("Failed to delete account");
+      } catch (err) {
+        alert(err.response?.data?.detail || "Failed to delete account");
       }
     }
   };
